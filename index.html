@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link id="app-favicon" rel="icon" type="image/svg+xml" href="favicon-dark.svg" />
 		<script>
 			// Keep in sync with STORAGE_KEY in src/context/Theme/ThemeProvider.component.tsx.
 			(function () {
@@ -20,9 +21,11 @@
 							? "dark"
 							: "light";
 				document.documentElement.dataset.theme = theme;
+				var favicon = document.getElementById("app-favicon");
+				if (favicon) favicon.setAttribute("href", theme === "dark" ? "favicon-dark.svg" : "favicon-light.svg");
 			})();
 		</script>
-		<title>Portfolio</title>
+		<title>Wout Van Impe — Portfolio</title>
 	</head>
 	<body>
 		<div id="root"></div>

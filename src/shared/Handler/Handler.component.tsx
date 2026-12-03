@@ -18,6 +18,7 @@ export const Handler: FC<HP> = ({ type, id, position, handleId, connected, portL
 				id={resolvedHandleId}
 				style={handleStyle}
 				data-connected={connected ? "true" : undefined}
+				data-handleid={resolvedHandleId}
 			/>
 
 			<span className={clsx(styles["port-label"], type === "source" && styles["port-label--out"])}>
