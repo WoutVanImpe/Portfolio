@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link id="app-favicon" rel="icon" type="image/svg+xml" href="favicon-dark.svg" />
 		<script>
 			// Keep in sync with STORAGE_KEY in src/context/Theme/ThemeProvider.component.tsx.
 			(function () {
@@ -20,16 +21,18 @@
 							? "dark"
 							: "light";
 				document.documentElement.dataset.theme = theme;
+				var favicon = document.getElementById("app-favicon");
+				if (favicon) favicon.setAttribute("href", theme === "dark" ? "favicon-dark.svg" : "favicon-light.svg");
 			})();
 		</script>
-		<title>Portfolio</title>
-		<script type="module" crossorigin src="/Portfolio/assets/index-DFYRbSYt.js"></script>
-		<link rel="modulepreload" crossorigin href="/Portfolio/assets/react-vendor-CRLdCD3-.js">
-		<link rel="modulepreload" crossorigin href="/Portfolio/assets/flow-vendor-Bt2Vh22w.js">
-		<link rel="modulepreload" crossorigin href="/Portfolio/assets/i18n-vendor-DqmY4Wpd.js">
-		<link rel="modulepreload" crossorigin href="/Portfolio/assets/icons-0_3IQtNk.js">
+		<title>Wout Van Impe — Portfolio</title>
+		<script type="module" crossorigin src="/Portfolio/assets/index-TFwRYS53.js"></script>
+		<link rel="modulepreload" crossorigin href="/Portfolio/assets/react-vendor-WZyDSeLF.js">
+		<link rel="modulepreload" crossorigin href="/Portfolio/assets/flow-vendor-C9K2Se9r.js">
+		<link rel="modulepreload" crossorigin href="/Portfolio/assets/i18n-vendor-GXtzaNhQ.js">
+		<link rel="modulepreload" crossorigin href="/Portfolio/assets/icons-CQfsd1F-.js">
 		<link rel="stylesheet" crossorigin href="/Portfolio/assets/flow-vendor-CGuSgA2m.css">
-		<link rel="stylesheet" crossorigin href="/Portfolio/assets/index-uVwmei98.css">
+		<link rel="stylesheet" crossorigin href="/Portfolio/assets/index-C07reCxo.css">
 	</head>
 	<body>
 		<div id="root"></div>
