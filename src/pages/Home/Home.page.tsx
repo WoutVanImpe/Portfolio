@@ -1,6 +1,9 @@
-import { type FC } from "react";
+import { useCallback, type FC, type KeyboardEvent, type PointerEvent } from "react";
 import clsx from "clsx";
+import { Info } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { ReactFlow, ViewportPortal } from "@xyflow/react";
+import { CableHintOverlay } from "@shared/CableHintOverlay";
 import { LoadingScreen } from "@shared/LoadingScreen";
 import { edgeTypes, nodeTypes } from "@shared/nodes";
 import { CASE_CHEEK_SIZE, CASE_RAIL_SIZE, frameStyle } from "./home.constants";
@@ -9,7 +12,45 @@ import type { HomePageProps } from "./home.page.props";
 import { useHomeRack } from "./useHomeRack";
 
 export const HomePage: FC<HomePageProps> = () => {
+	const { t } = useTranslation();
 	const rack = useHomeRack();
+	const { showCableHint, hideCableHint } = rack;
+
+	const handleHintPointerDown = useCallback(
+		(event: PointerEvent<HTMLButtonElement>) => {
+			event.currentTarget.setPointerCapture(event.pointerId);
+			showCableHint();
+		},
+		[showCableHint],
+	);
+
+	const handleHintPointerUp = useCallback(
+		(event: PointerEvent<HTMLButtonElement>) => {
+			if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+				event.currentTarget.releasePointerCapture(event.pointerId);
+			}
+			hideCableHint();
+		},
+		[hideCableHint],
+	);
+
+	const handleHintKeyDown = useCallback(
+		(event: KeyboardEvent<HTMLButtonElement>) => {
+			if (event.key !== " " && event.key !== "Enter") return;
+			event.preventDefault();
+			showCableHint();
+		},
+		[showCableHint],
+	);
+
+	const handleHintKeyUp = useCallback(
+		(event: KeyboardEvent<HTMLButtonElement>) => {
+			if (event.key !== " " && event.key !== "Enter") return;
+			event.preventDefault();
+			hideCableHint();
+		},
+		[hideCableHint],
+	);
 
 	return (
 		<main className={clsx(styles["home-page"], rack.isZoomedIn && styles["home-page--zoomed"])} style={frameStyle}>
@@ -106,6 +147,27 @@ export const HomePage: FC<HomePageProps> = () => {
 			</div>
 
 			{rack.loaderVisible && <LoadingScreen />}
+			<button
+				type="button"
+				className={styles["home-page__hint-button"]}
+				aria-label={t("cableHint.show")}
+				onPointerDown={handleHintPointerDown}
+				onPointerUp={handleHintPointerUp}
+				onPointerCancel={rack.hideCableHint}
+				onLostPointerCapture={rack.hideCableHint}
+				onKeyDown={handleHintKeyDown}
+				onKeyUp={handleHintKeyUp}
+				onContextMenu={(event) => event.preventDefault()}
+			>
+				<Info size={14} aria-hidden="true" />
+			</button>
+			<CableHintOverlay
+				visible={rack.cableHintVisible}
+				onDismiss={rack.hideCableHint}
+				sourceHandleId="sproutspot-0-source"
+				targetHandleId="display-1-media-target"
+				message={t("cableHint.message")}
+			/>
 		</main>
 	);
 };

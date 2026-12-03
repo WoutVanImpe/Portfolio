@@ -48,6 +48,7 @@ import {
 	getHandleColorMap,
 } from "./home.nodeView";
 import styles from "./home.page.module.scss";
+import { useCableHint } from "./useCableHint";
 
 export const useHomeRack = () => {
 	const { theme, setTheme } = useTheme();
@@ -101,6 +102,7 @@ export const useHomeRack = () => {
 	const [loaderVisible, setLoaderVisible] = useState(true);
 	const loaderStartedAtRef = useRef<number | null>(null);
 	const hideLoaderTimerRef = useRef<number | null>(null);
+	const { cableHintVisible, showCableHint, hideCableHint } = useCableHint(loaderVisible);
 
 	useEffect(() => {
 		if (isRackBusy) {
@@ -131,6 +133,7 @@ export const useHomeRack = () => {
 			}
 		};
 	}, [isRackBusy]);
+
 
 	const handleNodesChange = useCallback<OnNodesChange<PortfolioNode>>(
 		(changes) => {
@@ -433,6 +436,9 @@ export const useHomeRack = () => {
 		measureRef,
 		flowWrapRef,
 		loaderVisible,
+		cableHintVisible,
+		showCableHint,
+		hideCableHint,
 		isZoomedIn,
 		zoomFloor,
 		blankPanels,

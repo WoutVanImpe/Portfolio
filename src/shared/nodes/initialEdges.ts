@@ -1,6 +1,6 @@
 import { getRandomCableColor, type PortfolioEdge } from "./node.types";
 
-const firstProjectId = "bluebeard";
+const firstProjectId = "sproutspot";
 const projectSourceHandle = `${firstProjectId}-0-source`;
 
 export const initialEdges: PortfolioEdge[] = [
