@@ -39,6 +39,11 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
 	useEffect(() => {
 		document.documentElement.dataset.theme = theme;
 		writeStoredTheme(theme);
+
+		const favicon = document.getElementById("app-favicon");
+		if (favicon instanceof HTMLLinkElement) {
+			favicon.href = `${import.meta.env.BASE_URL}favicon-${theme}.svg`;
+		}
 	}, [theme]);
 
 	const toggleTheme = useCallback(() => {
