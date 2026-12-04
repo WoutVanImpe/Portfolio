@@ -94,6 +94,7 @@ export const HomePage: FC<HomePageProps> = () => {
 					onNodesChange={rack.handleNodesChange}
 					onEdgesChange={rack.onEdgesChange}
 					onConnect={rack.onConnect}
+					onConnectStart={rack.hideCableHint}
 					onEdgeDoubleClick={rack.onEdgeDoubleClick}
 					onBeforeDelete={rack.onBeforeDelete}
 					onInit={rack.handleInit}

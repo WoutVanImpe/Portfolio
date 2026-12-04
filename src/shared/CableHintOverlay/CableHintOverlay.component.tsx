@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type FC } from "react";
+import { useCallback, useEffect, useRef, useState, type FC } from "react";
 import { createPortal } from "react-dom";
 import styles from "./cableHintOverlay.module.scss";
 
@@ -21,6 +21,8 @@ interface HoleRect {
 interface HintLayout {
 	source?: HoleRect;
 	target?: HoleRect;
+	viewportWidth: number;
+	viewportHeight: number;
 }
 
 const HOLE_PADDING = 12;
@@ -46,6 +48,8 @@ const getHole = (handleId: string): HoleRect | undefined => {
 const getLayout = (sourceHandleId: string, targetHandleId: string): HintLayout => ({
 	source: getHole(sourceHandleId),
 	target: getHole(targetHandleId),
+	viewportWidth: window.innerWidth,
+	viewportHeight: window.innerHeight,
 });
 
 const isSameHole = (a?: HoleRect, b?: HoleRect): boolean => {
@@ -54,10 +58,41 @@ const isSameHole = (a?: HoleRect, b?: HoleRect): boolean => {
 	return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height && a.rx === b.rx;
 };
 
-const isSameLayout = (a: HintLayout, b: HintLayout): boolean => isSameHole(a.source, b.source) && isSameHole(a.target, b.target);
+const isSameLayout = (a: HintLayout, b: HintLayout): boolean =>
+	a.viewportWidth === b.viewportWidth &&
+	a.viewportHeight === b.viewportHeight &&
+	isSameHole(a.source, b.source) &&
+	isSameHole(a.target, b.target);
+
+const getRoundedRectPath = ({ x, y, width, height, rx }: HoleRect): string => {
+	const radius = Math.min(rx, width / 2, height / 2);
+	const right = x + width;
+	const bottom = y + height;
+
+	return [
+		`M ${x + radius} ${y}`,
+		`H ${right - radius}`,
+		`A ${radius} ${radius} 0 0 1 ${right} ${y + radius}`,
+		`V ${bottom - radius}`,
+		`A ${radius} ${radius} 0 0 1 ${right - radius} ${bottom}`,
+		`H ${x + radius}`,
+		`A ${radius} ${radius} 0 0 1 ${x} ${bottom - radius}`,
+		`V ${y + radius}`,
+		`A ${radius} ${radius} 0 0 1 ${x + radius} ${y}`,
+		"Z",
+	].join(" ");
+};
+
+const getScrimPath = (layout: HintLayout): string => {
+	const holes = [layout.source, layout.target]
+		.filter((hole): hole is HoleRect => Boolean(hole))
+		.map(getRoundedRectPath)
+		.join(" ");
+
+	return [`M 0 0 H ${layout.viewportWidth} V ${layout.viewportHeight} H 0 Z`, holes].filter(Boolean).join(" ");
+};
 
 export const CableHintOverlay: FC<CableHintOverlayProps> = ({ visible, onDismiss, sourceHandleId, targetHandleId, message }) => {
-	const maskId = useId().replace(/:/g, "");
 	const [layout, setLayout] = useState<HintLayout>(() => getLayout(sourceHandleId, targetHandleId));
 	const layoutRef = useRef(layout);
 	const [rendered, setRendered] = useState(visible);
@@ -108,28 +143,11 @@ export const CableHintOverlay: FC<CableHintOverlayProps> = ({ visible, onDismiss
 		<div
 			className={styles["cable-hint"]}
 			data-active={active ? "true" : undefined}
-			onPointerDown={onDismiss}
 			role="dialog"
 			aria-label={message}
 		>
 			<svg className={styles["cable-hint__svg"]} aria-hidden="true">
-				<defs>
-					<mask id={maskId}>
-						<rect x="0" y="0" width="100%" height="100%" fill="white" />
-						{holes.map((hole, index) => (
-							<rect
-								key={index}
-								x={hole.x}
-								y={hole.y}
-								width={hole.width}
-								height={hole.height}
-								rx={hole.rx}
-								fill="black"
-							/>
-						))}
-					</mask>
-				</defs>
-				<rect x="0" y="0" width="100%" height="100%" className={styles["cable-hint__scrim"]} mask={`url(#${maskId})`} />
+				<path className={styles["cable-hint__scrim"]} d={getScrimPath(layout)} fillRule="evenodd" onPointerDown={onDismiss} />
 				{holes.map((hole, index) => (
 					<rect
 						key={index}
