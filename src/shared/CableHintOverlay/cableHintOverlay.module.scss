@@ -11,7 +11,10 @@
 
 	&[data-active="true"] {
 		opacity: 1;
-		pointer-events: auto;
+
+		.cable-hint__scrim {
+			pointer-events: auto;
+		}
 	}
 
 	&__svg {
@@ -24,12 +27,14 @@
 
 	&__scrim {
 		fill: var(--cable-hint-scrim);
+		pointer-events: none;
 	}
 
 	&__focus {
 		fill: transparent;
 		stroke: var(--cable-hint-focus);
 		stroke-width: 2;
+		pointer-events: none;
 	}
 
 	&__line {
