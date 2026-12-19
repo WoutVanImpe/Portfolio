@@ -1,7 +1,6 @@
 import type { PortfolioNode } from "../node.types";
 import { fillBlanks } from "./blanks";
 import {
-	ABOUT_ID,
 	DISPLAY_ID,
 	FILTER_ID,
 	FILTER_ITEM_IDS,
@@ -21,7 +20,6 @@ import {
 	TOP_RAIL_IDS,
 	UNIT_1U,
 	UNIT_1_5U,
-	UNIT_1_75U,
 	UNIT_3U,
 	UNIT_4U,
 } from "./constants";
@@ -40,7 +38,6 @@ const packDeck = (nodes: PortfolioNode[], naturalWidths: NaturalWidths, options:
 	widths.set(LINK_ID, controlWidth);
 	widths.set(SWITCH_ID, controlWidth);
 	widths.set(FX_ID, FX_WIDTH);
-	widths.set(ABOUT_ID, natural(ABOUT_ID));
 
 	const railIds = [FILTER_ID, ...FILTER_ITEM_IDS];
 	let contentX = 0;
@@ -89,7 +86,6 @@ const packDeck = (nodes: PortfolioNode[], naturalWidths: NaturalWidths, options:
 		topRowWidth,
 		options.stackDisplay ? displayWidth : FX_WIDTH + MODULE_SEAM + displayWidth,
 	);
-	widths.set(ABOUT_ID, natural(ABOUT_ID));
 
 	const rightIds = options.controlsBelow ? [] : [LINK_ID, SWITCH_ID];
 	const rightX = contentX + centerWidth + MODULE_SEAM;
@@ -110,7 +106,6 @@ const packDeck = (nodes: PortfolioNode[], naturalWidths: NaturalWidths, options:
 		positions.set(LINK_ID, { x: displayX, y: controlsY });
 		positions.set(SWITCH_ID, { x: displayX + controlWidth + MODULE_SEAM, y: controlsY });
 	}
-	positions.set(ABOUT_ID, { x: 0, y: -(UNIT_1_75U + MODULE_SEAM) });
 
 	return { positions, widths, blanks: fillBlanks(nodes, positions, widths) };
 };
@@ -150,7 +145,6 @@ const packCompact = (nodes: PortfolioNode[], naturalWidths: NaturalWidths, optio
 	positions.set(DISPLAY_ID, { x: displayX, y: displayY });
 
 	const bottomFrameWidth = displayX + displayWidth;
-	widths.set(ABOUT_ID, natural(ABOUT_ID));
 	if (options.controlsRight) {
 		const controlX = bottomFrameWidth + MODULE_SEAM;
 		positions.set(LINK_ID, { x: controlX, y: bottomY });
@@ -160,7 +154,6 @@ const packCompact = (nodes: PortfolioNode[], naturalWidths: NaturalWidths, optio
 		positions.set(LINK_ID, { x: 0, y: controlsY });
 		positions.set(SWITCH_ID, { x: controlWidth + MODULE_SEAM, y: controlsY });
 	}
-	positions.set(ABOUT_ID, { x: 0, y: -(UNIT_1_75U + MODULE_SEAM) });
 
 	return { positions, widths, blanks: fillBlanks(nodes, positions, widths) };
 };
@@ -179,7 +172,6 @@ const packWide = (nodes: PortfolioNode[], naturalWidths: NaturalWidths): PackRes
 	widths.set(LINK_ID, controlWidth);
 	widths.set(SWITCH_ID, controlWidth);
 	widths.set(FX_ID, FX_WIDTH);
-	widths.set(ABOUT_ID, natural(ABOUT_ID));
 
 	const projectNodes = nodes.filter((item) => item.data.kind === "project");
 	const maxProjectRows = Math.floor((UNIT_4U + MODULE_SEAM) / (UNIT_1U + MODULE_SEAM));
@@ -267,7 +259,6 @@ const packWide = (nodes: PortfolioNode[], naturalWidths: NaturalWidths): PackRes
 	positions.set(DISPLAY_ID, { x: displayX, y: centerY });
 	positions.set(LINK_ID, { x: controlX, y: centerY });
 	positions.set(SWITCH_ID, { x: controlX, y: centerY + UNIT_1_5U + MODULE_SEAM });
-	positions.set(ABOUT_ID, { x: 0, y: -(UNIT_1_75U + MODULE_SEAM) });
 
 	return { positions, widths, blanks: fillBlanks(nodes, positions, widths) };
 };

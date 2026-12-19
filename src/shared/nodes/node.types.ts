@@ -31,11 +31,6 @@ export interface PlainNodeData extends BaseNodeData {
 	kind?: "plain";
 }
 
-export interface AboutNodeData extends BaseNodeData {
-	kind: "about";
-	bodyKey: TranslationKey;
-}
-
 export interface ThemeNodeData extends BaseNodeData {
 	kind: "theme";
 	value?: ThemeName;
@@ -52,7 +47,7 @@ export interface ProjectNodeData extends BaseNodeData {
 }
 
 export type DisplayStatus = "empty" | "loading" | "error" | "ready";
-export type DisplayView = "media" | "info";
+export type DisplayView = "media" | "info" | "about";
 export type ModifierValue = "vhs" | "rgbSplit" | "pixelate";
 
 export interface DisplayNodeData extends BaseNodeData {
@@ -88,7 +83,6 @@ export interface FilterNodeData extends BaseNodeData {
 
 export type PortfolioNodeData =
 	| PlainNodeData
-	| AboutNodeData
 	| ThemeNodeData
 	| LanguageNodeData
 	| ProjectNodeData

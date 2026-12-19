@@ -27,6 +27,7 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 	const mediaSourceTwoId = `${id}-source-2-source`;
 	const mediaViewId = `${id}-view-media`;
 	const infoViewId = `${id}-view-info`;
+	const aboutViewId = `${id}-view-about`;
 	const viewRadioName = `${id}-display-view`;
 	const label = data.labelKey ? t(data.labelKey) : data.label;
 	const display = data.kind === "display" ? data : undefined;
@@ -102,7 +103,7 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 		[styles["display-node__youtube--pixelate"]]: usesYouTubeFrame && display?.modifiers?.includes("pixelate"),
 	});
 	const screenContentClassName = clsx(styles["display-node__screen-content"], {
-		[styles["display-node__screen-content--info"]]: renderedView === "info",
+		[styles["display-node__screen-content--info"]]: renderedView === "info" || renderedView === "about",
 		[styles["display-node__screen-content--view-fading"]]: viewFading,
 		[styles["display-node__screen-content--vhs"]]: display?.modifiers?.includes("vhs"),
 	});
@@ -125,9 +126,11 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 			<div className={styles["display-node__body"]}>
 				<div className={styles["display-node__title-strip"]}>
 					<span className={styles["display-node__strip-title"]}>
-						{project ? localize(project.title, i18n.language) : t("display.empty")}
+						{renderedView === "about" ? t("about.label") : project ? localize(project.title, i18n.language) : t("display.empty")}
 					</span>
-					{project && <span className={styles["display-node__strip-category"]}>{project.categories.map((category) => t(`category.${category}`)).join(" / ")}</span>}
+					{renderedView !== "about" && project && (
+						<span className={styles["display-node__strip-category"]}>{project.categories.map((category) => t(`category.${category}`)).join(" / ")}</span>
+					)}
 				</div>
 
 				<div className={styles["display-node__screen"]}>
@@ -135,7 +138,11 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 						className={screenContentClassName}
 						style={{ filter: appliedFilter }}
 					>
-						{!project || status === "empty" ? (
+						{renderedView === "about" ? (
+							<div className={styles["display-node__text"]}>
+								<p>{t("about.body")}</p>
+							</div>
+						) : !project || status === "empty" ? (
 							<p className={styles["display-node__message"]}>{t("display.empty")}</p>
 						) : renderedView === "info" ? (
 							<div className={styles["display-node__text"]}>
@@ -152,6 +159,7 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 								{mediaState === "loading" && <p className={styles["display-node__message"]}>{t("display.loading")}</p>}
 								{mediaState === "error" && <p className={styles["display-node__message"]}>{t("display.error")}</p>}
 								<iframe
+									className={styles["display-node__youtube-embed"]}
 									src={youtubeEmbedUrl}
 									title={renderedMedia.alt ? localize(renderedMedia.alt, i18n.language) : (label ?? t("display.media"))}
 									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -217,9 +225,22 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 				/>
 
 				<div className={styles["display-node__controls"]}>
-					<span className={styles["display-node__rotary-tag"]} aria-hidden="true">
-						{t("display.media")}
-					</span>
+					<div className={clsx(styles["display-node__label-stack"], styles["display-node__label-stack--start"])}>
+						<button
+							type="button"
+							className={styles["display-node__rotary-tag"]}
+							onClick={handleViewChange("media")}
+						>
+							{t("display.media")}
+						</button>
+						<button
+							type="button"
+							className={styles["display-node__rotary-tag"]}
+							onClick={handleViewChange("info")}
+						>
+							{t("display.info")}
+						</button>
+					</div>
 
 					<div className={styles["display-node__rotary"]} role="radiogroup" aria-label={t("display.view")}>
 						<input
@@ -250,16 +271,35 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 							aria-label={t("display.info")}
 						/>
 
+						<input
+							className={styles["display-node__radio"]}
+							type="radio"
+							id={aboutViewId}
+							name={viewRadioName}
+							checked={view === "about"}
+							onChange={handleViewChange("about")}
+						/>
+						<label
+							className={clsx(styles["display-node__rotary-label"], styles["display-node__rotary-label--about"])}
+							htmlFor={aboutViewId}
+							aria-label={t("about.label")}
+						/>
+
 						<div className={styles["display-node__dial"]} aria-hidden="true" />
 						<div className={styles["display-node__notches"]} aria-hidden="true">
 							<div className={styles["display-node__notch"]} data-notch="media" />
 							<div className={styles["display-node__notch"]} data-notch="info" />
+							<div className={styles["display-node__notch"]} data-notch="about" />
 						</div>
 					</div>
 
-					<span className={styles["display-node__rotary-tag"]} aria-hidden="true">
-						{t("display.info")}
-					</span>
+					<button
+						type="button"
+						className={clsx(styles["display-node__rotary-tag"], styles["display-node__rotary-tag--about"])}
+						onClick={handleViewChange("about")}
+					>
+						{t("about.label")}
+					</button>
 				</div>
 			</div>
 		</div>

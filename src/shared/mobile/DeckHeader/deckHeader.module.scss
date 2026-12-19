@@ -1,0 +1,15 @@
+@use "@styles/abstract" as *;
+
+.deck-header {
+	min-width: 0;
+
+	&__brand {
+		margin: 0;
+		font-family: $font-family-mono;
+		font-size: 10px;
+		font-weight: $font-weight-bold;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--text-primary);
+	}
+}
