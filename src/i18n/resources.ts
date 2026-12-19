@@ -29,7 +29,7 @@ const en = {
 	"control.next": "Next media",
 	"common.on": "On",
 	"common.off": "Off",
-	"about.label": "About",
+	"about.label": "About me",
 	"about.body": "Hi! I’m Wout, a Multimedia and Creative Technologies graduate from Erasmushogeschool Brussel (2025), focusing on full-stack web development, interactive interfaces, and motion design. I enjoy experimenting with new technologies and building solution-driven projects spanning software, UI, and hardware. Alongside my personal work, I’m the social media coordinator at JNM (Youth Association for Nature and Environment), where I helped expand the brand identity and design content for social media, flyers, and print magazines.",
 	"mobile.tooSmall.title": "Screen too small",
 	"mobile.tooSmall.message": "This handheld deck needs a larger screen. Please rotate your device or use a bigger screen.",

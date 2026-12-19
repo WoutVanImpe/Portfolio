@@ -61,7 +61,7 @@
 		&::after {
 			position: absolute;
 			inset: 0;
-			background: linear-gradient(135deg, var(--screen-sheen) 0%, transparent 45%);
+			background: linear-gradient(160deg, var(--screen-sheen) 0%, transparent 45%);
 			content: "";
 			pointer-events: none;
 		}
@@ -105,7 +105,7 @@
 		&::after {
 			position: absolute;
 			inset: 0;
-			background: linear-gradient(135deg, var(--screen-sheen) 0%, transparent 45%);
+			background: linear-gradient(160deg, var(--screen-sheen) 0%, transparent 45%);
 			content: "";
 			pointer-events: none;
 		}
@@ -298,6 +298,10 @@
 	}
 
 	&__rotary-tag {
+		padding: 2px 0 0;
+		margin: 0;
+		border: 0;
+		background: transparent;
 		color: var(--text-secondary);
 		font-family: $font-family-mono;
 		font-size: 9px;
@@ -306,7 +310,25 @@
 		line-height: 1;
 		text-transform: uppercase;
 		white-space: nowrap;
-		padding-top: 2px;
+		cursor: pointer;
+	}
+
+	&__label-stack {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+
+		&--start {
+			align-items: flex-end;
+			text-align: right;
+		}
+	}
+
+	&__rotary-tag--about {
+		max-width: 54px;
+		padding-top: 0;
+		line-height: 1.1;
+		text-align: left;
 	}
 
 	&__rotary {
@@ -336,21 +358,34 @@
 	}
 
 	&__rotary-label {
+		--label-angle: 0deg;
+
 		position: absolute;
-		inset: 4px;
-		z-index: 1;
+		top: 50%;
+		left: 50%;
+		z-index: 2;
+		width: 18px;
+		height: 18px;
 		border-radius: 50%;
 		cursor: pointer;
+		transform: translate(-50%, -50%) rotate(var(--label-angle)) translateX(22px);
+	}
+
+	&__rotary-label--media {
+		--label-angle: 205deg;
+	}
+
+	&__rotary-label--info {
+		--label-angle: 160deg;
+	}
+
+	&__rotary-label--about {
+		--label-angle: 0deg;
 	}
 
 	&__radio:focus-visible + &__rotary-label {
 		outline: 2px solid var(--border-active);
 		outline-offset: 2px;
-	}
-
-	&[data-view="media"] .display-node__rotary-label--info,
-	&[data-view="info"] .display-node__rotary-label--media {
-		z-index: 2;
 	}
 
 	&__dial {
@@ -369,10 +404,14 @@
 	}
 
 	&[data-view="media"] .display-node__dial {
-		transform: rotate(180deg);
+		transform: rotate(205deg);
 	}
 
 	&[data-view="info"] .display-node__dial {
+		transform: rotate(160deg);
+	}
+
+	&[data-view="about"] .display-node__dial {
 		transform: rotate(0deg);
 	}
 
@@ -394,10 +433,14 @@
 	}
 
 	&__notch[data-notch="media"] {
-		transform: translate(-50%) rotate(180deg) translateX(22px);
+		transform: translate(-50%) rotate(205deg) translateX(22px);
 	}
 
 	&__notch[data-notch="info"] {
+		transform: translate(-50%) rotate(160deg) translateX(22px);
+	}
+
+	&__notch[data-notch="about"] {
 		transform: translate(-50%) rotate(0deg) translateX(22px);
 	}
 }
