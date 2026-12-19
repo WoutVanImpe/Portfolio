@@ -1,0 +1,32 @@
+// Shared hardware-deck tokens for the compact portfolio layout.
+@use "./typography" as *;
+
+$deck-compact-height: 760px;
+$deck-small-height: 640px;
+$deck-narrow-width: 420px;
+
+$deck-key-face: #c7c3c0;
+$deck-key-ink: #5f5f5f;
+$deck-key-well: #171717;
+$deck-screen-dark: #0a0a0c;
+$deck-panel-dark: #141417;
+$deck-readout-text: #f0eee9;
+$deck-copy-text: #eceae4;
+
+@mixin deck-label {
+	font-family: $font-family-mono;
+	font-size: 8px;
+	font-weight: $font-weight-bold;
+	letter-spacing: 0.08em;
+	color: var(--text-secondary);
+	text-transform: uppercase;
+}
+
+@mixin deck-readout {
+	font-family: $font-family-mono;
+	font-size: 9px;
+	font-weight: $font-weight-bold;
+	letter-spacing: 0.06em;
+	color: var(--text-primary);
+	text-transform: uppercase;
+}
