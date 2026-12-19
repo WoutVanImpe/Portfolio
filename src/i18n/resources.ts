@@ -31,8 +31,15 @@ const en = {
 	"common.off": "Off",
 	"about.label": "About",
 	"about.body": "Hi! I’m Wout, a Multimedia and Creative Technologies graduate from Erasmushogeschool Brussel (2025), focusing on full-stack web development, interactive interfaces, and motion design. I enjoy experimenting with new technologies and building solution-driven projects spanning software, UI, and hardware. Alongside my personal work, I’m the social media coordinator at JNM (Youth Association for Nature and Environment), where I helped expand the brand identity and design content for social media, flyers, and print magazines.",
-	"screenBlock.title": "Window too small",
-	"screenBlock.message": "This site needs a larger window. Please maximize your browser or use a bigger screen.",
+	"mobile.tooSmall.title": "Screen too small",
+	"mobile.tooSmall.message": "This handheld deck needs a larger screen. Please rotate your device or use a bigger screen.",
+	"mobile.aboutTab": "About me",
+	"mobile.projects": "Projects",
+	"mobile.swipeCartridge": "Swipe cartridges",
+	"mobile.all": "All",
+	"mobile.filter": "Filter",
+	"mobile.light": "Light",
+	"mobile.dark": "Dark",
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -70,8 +77,15 @@ const nl: Record<TranslationKey, string> = {
 	"common.off": "Uit",
 	"about.label": "Over mij",
 	"about.body": "Hi! Ik ben Wout, afgestudeerd in Multimedia en Creatieve Technologie aan de Erasmushogeschool Brussel (2025), met een focus op full-stack webdevelopment, interactieve interfaces en motion design. Ik experimenteer graag met nieuwe technologieën en bouw oplossingsgerichte projecten van concept tot hardware en code. Naast mijn eigen werk ben ik actief als socialmediamanager bij JNM (Jeugdbond voor Natuur en Milieu), waar ik de huisstijl mee heb uitgebreid en ontwerp maak voor social media, flyers en magazines.",
-	"screenBlock.title": "Venster te klein",
-	"screenBlock.message": "Deze site heeft een groter venster nodig. Maximaliseer je browser of gebruik een groter scherm.",
+	"mobile.tooSmall.title": "Scherm te klein",
+	"mobile.tooSmall.message": "Deze handheld deck heeft een groter scherm nodig. Draai je apparaat of gebruik een groter scherm.",
+	"mobile.aboutTab": "Over mij",
+	"mobile.projects": "Projecten",
+	"mobile.swipeCartridge": "Swipe cartridges",
+	"mobile.all": "Alles",
+	"mobile.filter": "Filter",
+	"mobile.light": "Licht",
+	"mobile.dark": "Donker",
 };
 
 export const resources = {

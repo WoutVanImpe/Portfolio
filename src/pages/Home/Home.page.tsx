@@ -75,7 +75,7 @@ export const HomePage: FC<HomePageProps> = () => {
 					</filter>
 
 					<filter id="portfolio-pixelate" colorInterpolationFilters="sRGB">
-						<feFlood x="3" y="3" width="2" height="2" floodColor="white" result="sample" />
+						<feFlood x="4" y="4" width="2" height="2" floodColor="white" result="sample" />
 						<feComposite in="sample" in2="sample" x="0" y="0" width="10" height="10" operator="over" result="cell" />
 						<feTile in="cell" result="tiles" />
 						<feComposite in="SourceGraphic" in2="tiles" operator="in" result="sampled" />

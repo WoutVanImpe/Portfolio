@@ -152,6 +152,7 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 								{mediaState === "loading" && <p className={styles["display-node__message"]}>{t("display.loading")}</p>}
 								{mediaState === "error" && <p className={styles["display-node__message"]}>{t("display.error")}</p>}
 								<iframe
+									className={styles["display-node__youtube-embed"]}
 									src={youtubeEmbedUrl}
 									title={renderedMedia.alt ? localize(renderedMedia.alt, i18n.language) : (label ?? t("display.media"))}
 									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

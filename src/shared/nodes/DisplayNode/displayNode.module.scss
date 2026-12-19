@@ -113,7 +113,7 @@
 
 	&__screen-content {
 		position: absolute;
-		inset: 0;
+		inset: 8px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -151,9 +151,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		flex: 1 1 auto;
+		align-self: stretch;
 
 		width: 100%;
 		height: 100%;
+		min-height: 0;
 	}
 
 	&__media {
@@ -191,8 +194,12 @@
 
 	&__youtube {
 		position: relative;
+		flex: 1 1 auto;
+		align-self: stretch;
 		width: 100%;
 		height: 100%;
+		min-width: 0;
+		min-height: 0;
 		overflow: hidden;
 		border-radius: $radius-control;
 		background-color: var(--screen-bg);
@@ -205,17 +212,6 @@
 		&[data-loading="true"] iframe {
 			opacity: 0;
 			pointer-events: none;
-		}
-
-		& iframe {
-			position: absolute;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			border: 0;
-			border-radius: $radius-control;
-			opacity: 1;
-			transition: opacity var(--motion-fade) ease;
 		}
 
 		&--rgb-split::after,
@@ -236,6 +232,21 @@
 			-webkit-backdrop-filter: url("#portfolio-pixelate");
 			backdrop-filter: url("#portfolio-pixelate");
 		}
+	}
+
+	&__youtube-embed {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: 100%;
+		max-height: 100%;
+		border: 0;
+		border-radius: $radius-control;
+		opacity: 1;
+		transition: opacity var(--motion-fade) ease;
 	}
 
 	&__message {

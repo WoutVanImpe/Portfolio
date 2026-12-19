@@ -1,8 +1,9 @@
 import { HomePage } from "@home";
-import { ScreenBlock, useScreenBlock } from "@shared/ScreenBlock";
+import { MobileHandheldDeck } from "@home/mobile/MobileHandheldDeck";
+import { useCompactViewport } from "@shared/useCompactViewport";
 
 export const App = () => {
-	const blocked = useScreenBlock();
+	const isCompactViewport = useCompactViewport();
 
-	return blocked ? <ScreenBlock /> : <HomePage />;
+	return isCompactViewport ? <MobileHandheldDeck /> : <HomePage />;
 };
