@@ -1,5 +1,7 @@
 # Portfolio
 
+Live site: [woutvanimpe.github.io/Portfolio](https://woutvanimpe.github.io/Portfolio/)
+
 A one-page Vite + React + TypeScript portfolio styled as a Eurorack modular case. Modules are fixed; the patch cables are interactive. React Flow powers the patching, while the rack layout, blank panels, fit, zoom, and pan are controlled by the homepage.
 
 ## Structure
