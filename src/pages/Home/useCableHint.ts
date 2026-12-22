@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const CABLE_HINT_DURATION_MS = 5000;
 
+export type CableHintMode = "onboarding" | "guide" | null;
+
 export const useCableHint = (loaderVisible: boolean) => {
-	const [visible, setVisible] = useState(false);
+	const [mode, setMode] = useState<CableHintMode>(null);
 	const shownRef = useRef(false);
 	const timerRef = useRef<number | null>(null);
 
@@ -15,26 +17,31 @@ export const useCableHint = (loaderVisible: boolean) => {
 
 	const hide = useCallback(() => {
 		clearTimer();
-		setVisible(false);
+		setMode(null);
 	}, [clearTimer]);
 
-	const show = useCallback(() => {
+	const toggleGuide = useCallback(() => {
 		clearTimer();
-		setVisible(true);
+		setMode((current) => (current === "guide" ? null : "guide"));
 	}, [clearTimer]);
 
 	useEffect(() => {
 		if (loaderVisible || shownRef.current) return;
 
 		shownRef.current = true;
-		setVisible(true);
+		setMode("onboarding");
 		timerRef.current = window.setTimeout(() => {
-			setVisible(false);
+			setMode((current) => (current === "onboarding" ? null : current));
 			timerRef.current = null;
 		}, CABLE_HINT_DURATION_MS);
 
 		return clearTimer;
 	}, [clearTimer, loaderVisible]);
 
-	return { cableHintVisible: visible, showCableHint: show, hideCableHint: hide };
+	return {
+		cableHintMode: mode,
+		cableHintVisible: mode !== null,
+		hideCableHint: hide,
+		toggleCableHintGuide: toggleGuide,
+	};
 };

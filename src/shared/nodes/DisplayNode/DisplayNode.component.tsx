@@ -242,7 +242,12 @@ export const DisplayNode: FC<DNP> = ({ id, data }) => {
 						</button>
 					</div>
 
-					<div className={styles["display-node__rotary"]} role="radiogroup" aria-label={t("display.view")}>
+					<div
+						className={styles["display-node__rotary"]}
+						role="radiogroup"
+						aria-label={t("display.view")}
+						data-hint="display-rotary"
+					>
 						<input
 							className={styles["display-node__radio"]}
 							type="radio"

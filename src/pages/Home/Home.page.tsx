@@ -1,9 +1,9 @@
-import { useCallback, type FC, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, type FC } from "react";
 import clsx from "clsx";
 import { Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ReactFlow, ViewportPortal } from "@xyflow/react";
-import { CableHintOverlay } from "@shared/CableHintOverlay";
+import { CableHintOverlay, type HintCallout } from "@shared/CableHintOverlay";
 import { LoadingScreen } from "@shared/LoadingScreen";
 import { edgeTypes, nodeTypes } from "@shared/nodes";
 import { CASE_CHEEK_SIZE, CASE_RAIL_SIZE, frameStyle } from "./home.constants";
@@ -14,43 +14,60 @@ import { useHomeRack } from "./useHomeRack";
 export const HomePage: FC<HomePageProps> = () => {
 	const { t } = useTranslation();
 	const rack = useHomeRack();
-	const { showCableHint, hideCableHint } = rack;
+	const { cableHintMode, cableHintVisible, hideCableHint, toggleCableHintGuide } = rack;
+	const isGuideOpen = cableHintMode === "guide";
 
-	const handleHintPointerDown = useCallback(
-		(event: PointerEvent<HTMLButtonElement>) => {
-			event.currentTarget.setPointerCapture(event.pointerId);
-			showCableHint();
-		},
-		[showCableHint],
-	);
+	useEffect(() => {
+		if (!cableHintVisible) return;
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") hideCableHint();
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [cableHintVisible, hideCableHint]);
 
-	const handleHintPointerUp = useCallback(
-		(event: PointerEvent<HTMLButtonElement>) => {
-			if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-				event.currentTarget.releasePointerCapture(event.pointerId);
-			}
-			hideCableHint();
+	const guideCallouts: HintCallout[] = [
+		{
+			key: "filter",
+			targets: ["filterSource", "filterTarget"],
+			title: t("info.filter.title"),
+			body: t("info.filter.body"),
+			side: "right",
+			color: "var(--cable-yellow)",
 		},
-		[hideCableHint],
-	);
-
-	const handleHintKeyDown = useCallback(
-		(event: KeyboardEvent<HTMLButtonElement>) => {
-			if (event.key !== " " && event.key !== "Enter") return;
-			event.preventDefault();
-			showCableHint();
+		{
+			key: "theme",
+			targets: ["themeSource", "themeTarget"],
+			title: t("info.theme.title"),
+			body: t("info.theme.body"),
+			side: "bottom",
+			color: "var(--cable-orange)",
 		},
-		[showCableHint],
-	);
-
-	const handleHintKeyUp = useCallback(
-		(event: KeyboardEvent<HTMLButtonElement>) => {
-			if (event.key !== " " && event.key !== "Enter") return;
-			event.preventDefault();
-			hideCableHint();
+		{
+			key: "language",
+			targets: ["languageSource", "languageTarget"],
+			title: t("info.language.title"),
+			body: t("info.language.body"),
+			side: "bottom",
+			color: "var(--cable-green)",
 		},
-		[hideCableHint],
-	);
+		{
+			key: "effects",
+			targets: ["fxTarget", "fxSource", "projectSource", "displayTarget"],
+			title: t("info.effects.title"),
+			body: t("info.effects.body"),
+			side: "bottom",
+			color: "var(--cable-purple)",
+		},
+		{
+			key: "rotary",
+			targets: ["rotary"],
+			title: t("info.rotary.title"),
+			body: t("info.rotary.body"),
+			side: "bottom",
+			color: "var(--cable-blue)",
+		},
+	];
 
 	return (
 		<main className={clsx(styles["home-page"], rack.isZoomedIn && styles["home-page--zoomed"])} style={frameStyle}>
@@ -150,24 +167,24 @@ export const HomePage: FC<HomePageProps> = () => {
 			{rack.loaderVisible && <LoadingScreen />}
 			<button
 				type="button"
-				className={styles["home-page__hint-button"]}
-				aria-label={t("cableHint.show")}
-				onPointerDown={handleHintPointerDown}
-				onPointerUp={handleHintPointerUp}
-				onPointerCancel={rack.hideCableHint}
-				onLostPointerCapture={rack.hideCableHint}
-				onKeyDown={handleHintKeyDown}
-				onKeyUp={handleHintKeyUp}
+				className={clsx(styles["home-page__hint-button"], isGuideOpen && styles["home-page__hint-button--active"])}
+				aria-label={isGuideOpen ? t("info.hide") : t("info.show")}
+				aria-pressed={isGuideOpen}
+				onClick={toggleCableHintGuide}
 				onContextMenu={(event) => event.preventDefault()}
 			>
 				<Info size={14} aria-hidden="true" />
 			</button>
 			<CableHintOverlay
-				visible={rack.cableHintVisible}
-				onDismiss={rack.hideCableHint}
-				sourceHandleId="sproutspot-0-source"
-				targetHandleId="display-1-media-target"
+				visible={cableHintVisible}
+				mode={cableHintMode ?? "onboarding"}
+				onDismiss={hideCableHint}
 				message={t("cableHint.message")}
+				callouts={guideCallouts}
+				cornerTitle={t("info.cables.title")}
+				cornerBody={t("info.cables.body")}
+				cornerColor="var(--cable-red)"
+				label={t("info.show")}
 			/>
 		</main>
 	);

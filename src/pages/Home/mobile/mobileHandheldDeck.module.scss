@@ -61,6 +61,54 @@
 		color: var(--text-secondary);
 	}
 
+	&__lightbox {
+		position: fixed;
+		inset: 0;
+		z-index: 40;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 16px;
+		background: rgba(0, 0, 0, 0.9);
+	}
+
+	&__lightbox-close {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 4px;
+		background: rgba(20, 20, 22, 0.8);
+		color: $deck-copy-text;
+		font-size: 24px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	&__lightbox-media {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: min(100%, 1100px);
+		max-height: 100%;
+
+		img,
+		video {
+			display: block;
+			max-width: 100%;
+			max-height: calc(100dvh - 32px);
+			width: auto;
+			height: auto;
+			object-fit: contain;
+		}
+	}
+
 	@media (max-width: $deck-narrow-width), (max-height: $deck-compact-height) {
 		&__surface {
 			gap: 8px;

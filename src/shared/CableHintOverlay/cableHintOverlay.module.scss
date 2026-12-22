@@ -32,7 +32,6 @@
 
 	&__focus {
 		fill: transparent;
-		stroke: var(--cable-hint-focus);
 		stroke-width: 2;
 		pointer-events: none;
 	}
@@ -45,7 +44,6 @@
 		pointer-events: none;
 
 		line {
-			stroke: var(--cable-hint-focus);
 			stroke-width: 2;
 			stroke-linecap: round;
 			stroke-dasharray: 8 8;
@@ -73,5 +71,37 @@
 		p {
 			margin: 0;
 		}
+	}
+
+	&__callout {
+		position: absolute;
+		width: 260px;
+		padding: 11px 14px;
+		border: 1px solid var(--hint-color, var(--border-node));
+		border-left-width: 3px;
+		border-radius: $radius-control;
+		background: var(--bg-node);
+		box-shadow: 0 8px 24px var(--case-shadow);
+		color: var(--text-primary);
+		font-family: $font-family-mono;
+		pointer-events: none;
+		transform: translate(-50%, -50%);
+		text-align: left;
+	}
+
+	&__callout-title {
+		margin: 0 0 5px;
+		font-size: 11px;
+		font-weight: $font-weight-bold;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--hint-color, var(--text-primary));
+	}
+
+	&__callout-body {
+		margin: 0;
+		font-size: 11px;
+		line-height: 1.5;
+		color: var(--text-secondary);
 	}
 }

@@ -53,6 +53,17 @@
 		&:active {
 			background: var(--bg-surface-secondary);
 		}
+
+		&--active {
+			border-color: var(--bg-accent);
+			background: var(--bg-accent);
+			color: var(--text-on-accent);
+
+			&:hover {
+				background: var(--bg-accent-hover);
+				color: var(--text-on-accent);
+			}
+		}
 	}
 
 	&__frame {
