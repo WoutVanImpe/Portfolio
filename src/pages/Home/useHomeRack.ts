@@ -86,7 +86,7 @@ export const useHomeRack = () => {
 	const [loaderVisible, setLoaderVisible] = useState(true);
 	const loaderStartedAtRef = useRef<number | null>(null);
 	const hideLoaderTimerRef = useRef<number | null>(null);
-	const { cableHintVisible, showCableHint, hideCableHint } = useCableHint(loaderVisible);
+	const { cableHintMode, cableHintVisible, hideCableHint, toggleCableHintGuide } = useCableHint(loaderVisible);
 
 	useEffect(() => {
 		if (isRackBusy) {
@@ -420,9 +420,10 @@ export const useHomeRack = () => {
 		measureRef,
 		flowWrapRef,
 		loaderVisible,
+		cableHintMode,
 		cableHintVisible,
-		showCableHint,
 		hideCableHint,
+		toggleCableHintGuide,
 		isZoomedIn,
 		zoomFloor,
 		blankPanels,

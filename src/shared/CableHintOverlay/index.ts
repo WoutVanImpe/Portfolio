@@ -1,1 +1,1 @@
-export { CableHintOverlay } from "./CableHintOverlay.component";
+export { CableHintOverlay, type HintCallout } from "./CableHintOverlay.component";
