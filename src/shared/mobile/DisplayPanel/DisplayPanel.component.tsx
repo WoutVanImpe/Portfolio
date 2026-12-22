@@ -23,6 +23,7 @@ export const DisplayPanel = ({
 	language,
 	onMediaLoad,
 	onMediaError,
+	onExpandMedia,
 }: DisplayPanelProps) => {
 	const { t } = useTranslation();
 	const mediaFrameClassName = clsx(styles["display__media-frame"], mediaFading && styles["display__media-frame--fading"]);
@@ -77,15 +78,32 @@ export const DisplayPanel = ({
 				{mediaState === "loading" && <p className={styles["display__status"]}>{t("display.loading")}</p>}
 				{hasMediaError && <p className={styles["display__status"]}>{t("display.error")}</p>}
 				{renderedMedia.type === "image" ? (
-					<img src={renderedMedia.src} alt={title} onLoad={onMediaLoad} onError={onMediaError} />
+					<button
+						type="button"
+						className={styles["display__media-trigger"]}
+						onClick={onExpandMedia}
+						aria-label={title}
+					>
+						<img src={renderedMedia.src} alt={title} onLoad={onMediaLoad} onError={onMediaError} />
+					</button>
 				) : (
-					<video
-						src={renderedMedia.src}
-						controls
-						aria-label={localize(project.title, language)}
-						onLoadedData={onMediaLoad}
-						onError={onMediaError}
-					/>
+					<div className={styles["display__video-wrap"]}>
+						<video
+							src={renderedMedia.src}
+							controls
+							aria-label={localize(project.title, language)}
+							onLoadedData={onMediaLoad}
+							onError={onMediaError}
+						/>
+						<button
+							type="button"
+							className={styles["display__expand-btn"]}
+							onClick={onExpandMedia}
+							aria-label={t("display.media")}
+						>
+							{"\u2922"}
+						</button>
+					</div>
 				)}
 			</div>
 		);

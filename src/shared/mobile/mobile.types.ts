@@ -22,6 +22,7 @@ export interface DisplayPanelProps {
 	language: Language;
 	onMediaLoad: () => void;
 	onMediaError: () => void;
+	onExpandMedia: () => void;
 }
 
 export interface SystemPanelProps {

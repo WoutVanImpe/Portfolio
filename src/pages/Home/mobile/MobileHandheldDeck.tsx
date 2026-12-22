@@ -1,7 +1,7 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "@context/Theme";
-import { normalizeLanguage, type Language } from "@/i18n/localize";
+import { localize, normalizeLanguage, type Language } from "@/i18n/localize";
 import { projectMatchesCategory, projects } from "@shared/data/projects";
 import { MEDIA_FADE_MS, PRESS_DURATION_MS } from "@shared/nodes/timing";
 import {
@@ -45,6 +45,7 @@ export const MobileHandheldDeck = () => {
 	const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
 	const [renderedDisplayView, setRenderedDisplayView] = useState<DisplayView>("media");
 	const [displayFading, setDisplayFading] = useState(false);
+	const [mediaExpanded, setMediaExpanded] = useState(false);
 	const hasDisplayMountedRef = useRef(false);
 	const [pressedKey, setPressedKey] = useState<string | null>(null);
 	const pressTimerRef = useRef<number | null>(null);
@@ -76,6 +77,7 @@ export const MobileHandheldDeck = () => {
 		(projectId: string) => {
 			setSelectedProjectId(projectId);
 			setDisplayView("media");
+			setMediaExpanded(false);
 			resetMedia();
 		},
 		[resetMedia],
@@ -101,6 +103,10 @@ export const MobileHandheldDeck = () => {
 		}, MEDIA_FADE_MS);
 		return () => window.clearTimeout(timer);
 	}, [displayView, renderedDisplayView]);
+
+	useEffect(() => {
+		setMediaExpanded(false);
+	}, [renderedDisplayView, renderedMedia?.src, renderedMedia?.type]);
 
 	useEffect(
 		() => () => {
@@ -134,6 +140,10 @@ export const MobileHandheldDeck = () => {
 		void i18n.changeLanguage(nextLanguage);
 	};
 
+	const canExpandMedia = !youtubeUnavailable && (renderedMedia?.type === "image" || renderedMedia?.type === "video");
+	const expandedTitle = renderedMedia?.alt ? localize(renderedMedia.alt, language) : selectedProject ? localize(selectedProject.title, language) : t("display.media");
+	const showExpandedMedia = mediaExpanded && canExpandMedia && !!renderedMedia;
+
 	if (isTooSmall) {
 		return (
 			<main className={styles["deck"]}>
@@ -142,6 +152,18 @@ export const MobileHandheldDeck = () => {
 					<p className={styles["deck__fallback-title"]}>{t("mobile.tooSmall.title")}</p>
 					<p className={styles["deck__fallback-message"]}>{t("mobile.tooSmall.message")}</p>
 				</div>
+
+				{showExpandedMedia && (
+					<div className={styles["deck__lightbox"]} role="dialog" aria-label={expandedTitle}>
+						<div className={styles["deck__lightbox-media"]}>
+							{renderedMedia.type === "image" ? (
+								<img src={renderedMedia.src} alt={expandedTitle} />
+							) : (
+								<video src={renderedMedia.src} controls aria-label={expandedTitle} autoPlay />
+							)}
+						</div>
+					</div>
+				)}
 			</main>
 		);
 	}
@@ -167,6 +189,7 @@ export const MobileHandheldDeck = () => {
 					language={language}
 					onMediaLoad={revealMedia}
 					onMediaError={failMedia}
+					onExpandMedia={() => setMediaExpanded(true)}
 				/>
 
 				<DeckControls
@@ -198,6 +221,21 @@ export const MobileHandheldDeck = () => {
 					onSelectProject={selectProject}
 				/>
 			</div>
+
+			{showExpandedMedia && (
+				<div className={styles["deck__lightbox"]} onClick={() => setMediaExpanded(false)} role="dialog" aria-label={expandedTitle}>
+					<button type="button" className={styles["deck__lightbox-close"]} onClick={() => setMediaExpanded(false)} aria-label={t("display.media")}>
+						{"\u00D7"}
+					</button>
+					<div className={styles["deck__lightbox-media"]} onClick={(event) => renderedMedia?.type === "video" && event.stopPropagation()}>
+						{renderedMedia?.type === "image" ? (
+							<img src={renderedMedia.src} alt={expandedTitle} />
+						) : (
+							<video src={renderedMedia?.src} controls aria-label={expandedTitle} autoPlay />
+						)}
+					</div>
+				</div>
+			)}
 		</main>
 	);
 };
