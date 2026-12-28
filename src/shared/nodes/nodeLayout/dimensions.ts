@@ -7,8 +7,8 @@ export const naturalWidth = (node: PortfolioNode): number => {
 	if (node.data.kind === "modifier") return FX_WIDTH;
 	if (node.data.kind === "control") return node.id === SWITCH_ID ? 144 : 88;
 	if (node.data.kind === "project") return 148;
-	if (node.data.kind === "filter") return 96;
-	if (node.data.kind === "language") return node.type === "language" ? 116 : 120;
+	if (node.data.kind === "filter") return 112;
+	if (node.data.kind === "language") return node.type === "language" ? 106 : 110;
 	if (node.data.kind === "theme") return 120;
 	return 120;
 };
