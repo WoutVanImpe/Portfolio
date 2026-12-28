@@ -12,7 +12,7 @@ export const MIN_BLANK_SIZE = 12;
 export const BLANK_MAX_ASPECT = 2;
 
 export const FILTER_ID = "filter-3";
-export const FILTER_ITEM_IDS = ["filterItem-4", "filterItem-18", "filterItem-19", "filterItem-20", "filterItem-21"];
+export const FILTER_ITEM_IDS = ["filterItem-4", "filterItem-18", "filterItem-22", "filterItem-19", "filterItem-20", "filterItem-21"];
 export const LANGUAGE_ID = "language-5";
 export const LANGUAGE_ITEM_IDS = ["languageItem-6", "languageItem-12"];
 export const THEME_ID = "theme-9";

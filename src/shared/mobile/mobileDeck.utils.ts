@@ -1,7 +1,7 @@
 import { projects } from "@shared/data/projects";
 import type { CategoryFilter } from "./mobile.types";
 
-export const FILTER_ORDER: CategoryFilter[] = ["all", "web", "motion", "design", "social", "mobile"];
+export const FILTER_ORDER: CategoryFilter[] = ["all", "web", "motion", "liveVisuals", "design", "social", "mobile"];
 
 export const DEFAULT_PROJECT_ID = "sproutspot";
 

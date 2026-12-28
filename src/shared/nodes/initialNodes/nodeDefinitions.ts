@@ -135,6 +135,14 @@ export const nodeDefinitions: NodeDefinition[] = [
 		handles: targetOnlyHandle,
 	},
 	{
+		id: "filterItem-22",
+		type: "filterItem",
+		labelKey: "category.liveVisuals",
+		kind: "filter",
+		value: "liveVisuals",
+		handles: targetOnlyHandle,
+	},
+	{
 		id: "filterItem-19",
 		type: "filterItem",
 		labelKey: "category.design",
