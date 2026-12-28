@@ -36,9 +36,22 @@ import wdmDashboardTwo from "@assets/wdm-project/wdm-dashboard-2.webp";
 import wdmAdminViewOne from "@assets/wdm-project/wdm-admin-view-1.webp";
 import wdmAdminViewTwo from "@assets/wdm-project/wdm-admin-view2.webp";
 
+import printBrandbook from "@assets/print-a-plate/print-brandbook.webp";
+import printLogos from "@assets/print-a-plate/print-logos.webp";
+import printPoster from "@assets/print-a-plate/print-poster.webp";
+import printSocials from "@assets/print-a-plate/print-socials.webp";
+import printBrandbookPdf from "@assets/print-a-plate/print-brandbook.pdf?url";
+
+import parasiteImage1 from "@assets/parasite/parasite-image-1.webp";
+import parasiteImage2 from "@assets/parasite/parasite-image-2.webp";
+import parasiteImage3 from "@assets/parasite/parasite-image-3.webp";
+import parasiteImage4 from "@assets/parasite/parasite-image-4.webp";
+import parasiteImage5 from "@assets/parasite/parasite-image-5.webp";
+import parasiteImage6 from "@assets/parasite/parasite-image-6.webp";
+
 import type { LocalizedText } from "@/i18n/localize";
 
-export type ProjectCategory = "web" | "motion" | "design" | "social" | "mobile";
+export type ProjectCategory = "web" | "motion" | "design" | "social" | "mobile" | "liveVisuals";
 
 export interface ProjectMedia {
 	type: "image" | "video" | "youtube";
@@ -440,6 +453,128 @@ export const projects: Project[] = [
 				alt: {
 					nl: "Tweede admin-weergave met risico-analyse",
 					en: "Second admin view with risk analysis",
+				},
+			},
+		],
+	},
+	{
+		id: "print-a-plate",
+		title: { nl: "Print-a-Plate", en: "Print-a-Plate" },
+		description: {
+			nl: "Een opdracht voor het vak Design 3 waarbij via generatieve AI een fictieve machine werd ontworpen en uitgewerkt tot een volledig merk. Het concept combineert een vintage typemachine met een kooktoestel: gebruikers typen een prompt in, ook een open omschrijving zoals 'iets proteïnerijks met wortels', waarna de machine het gerecht bereidt. De opdracht omvatte een logo, Instagram-campagne, poster, teaser video en brandbook.",
+			en: "An assignment for the Design 3 course in which a fictional machine was generated with AI and developed into a complete brand identity. The concept merges a vintage typewriter with a cooking appliance: users type in a prompt—even an open-ended request like 'something high in protein with carrots', and the machine prepares the dish. Deliverables included a logo, an Instagram campaign, a poster, a teaser video, and a brandbook.",
+		},
+		category: "design",
+		categories: ["design", "motion"],
+		liveUrl: printBrandbookPdf,
+		media: [
+			{
+				type: "image",
+				src: printBrandbook,
+				alt: {
+					nl: "Brandbook-preview van Print-a-Plate",
+					en: "Print-a-Plate brandbook preview",
+				},
+			},
+			{
+				type: "youtube",
+				src: "https://youtu.be/pGtx0zLsoWA",
+				alt: {
+					nl: "Teaser video van Print-a-Plate",
+					en: "Print-a-Plate teaser video",
+				},
+			},
+			{
+				type: "image",
+				src: printLogos,
+				alt: {
+					nl: "Logo's van Print-a-Plate",
+					en: "Print-a-Plate logos",
+				},
+			},
+			{
+				type: "image",
+				src: printSocials,
+				alt: {
+					nl: "Instagram-campagne van Print-a-Plate",
+					en: "Print-a-Plate Instagram campaign",
+				},
+			},
+			{
+				type: "image",
+				src: printPoster,
+				alt: {
+					nl: "Poster van Print-a-Plate",
+					en: "Print-a-Plate poster",
+				},
+			},
+		],
+	},
+	{
+		id: "parasite",
+		title: { nl: "Parasite", en: "Parasite" },
+		description: {
+			nl: "Het eindwerk voor het vak Live Visuals: een duistere live performance van 15 minuten in groepsverband rond het idee van een onzichtbare parasiet in onszelf, die de vraag stelt of onze keuzes en individualiteit nog echt van ons zijn. De voorstelling bouwt op van stilte en vloeibare projecties naar lichtflitsen, microscopische beelden en een intense soundscape. Alle technieken uit het vak werden gecombineerd: live VJ'en via Resolume, OSC-, MIDI- en DMX-protocollen, motion capture, een eigen soundscape, zelfgemaakte VJ-loops, custom podiumelementen en projection mapping met MadMapper.",
+			en: "The final group project for the Live Visuals course: a dark 15-minute live performance exploring the idea of an unseen parasite living within us, questioning whether our choices and individuality are truly our own. The piece escalates from quiet tension and liquid-like projections to flickering lights, microscopic visuals, and an unsettling soundscape. It combined every technique from the course: live VJ'ing in Resolume, OSC, MIDI, and DMX protocols, motion capture, a custom soundscape, original VJ loops, custom-built stage elements, and projection mapping with MadMapper.",
+		},
+		category: "liveVisuals",
+		categories: ["liveVisuals", "motion"],
+		liveUrl: "https://youtu.be/GHpAeIAvh94",
+		media: [
+			{
+				type: "youtube",
+				src: "https://youtu.be/GHpAeIAvh94",
+				alt: {
+					nl: "Live performance van Parasite",
+					en: "Parasite live performance",
+				},
+			},
+			{
+				type: "image",
+				src: parasiteImage1,
+				alt: {
+					nl: "Beeld uit de Parasite live performance",
+					en: "Image from the Parasite live performance",
+				},
+			},
+			{
+				type: "image",
+				src: parasiteImage2,
+				alt: {
+					nl: "Beeld uit de Parasite live performance",
+					en: "Image from the Parasite live performance",
+				},
+			},
+			{
+				type: "image",
+				src: parasiteImage3,
+				alt: {
+					nl: "Beeld uit de Parasite live performance",
+					en: "Image from the Parasite live performance",
+				},
+			},
+			{
+				type: "image",
+				src: parasiteImage4,
+				alt: {
+					nl: "Beeld uit de Parasite live performance",
+					en: "Image from the Parasite live performance",
+				},
+			},
+			{
+				type: "image",
+				src: parasiteImage5,
+				alt: {
+					nl: "Beeld uit de Parasite live performance",
+					en: "Image from the Parasite live performance",
+				},
+			},
+			{
+				type: "image",
+				src: parasiteImage6,
+				alt: {
+					nl: "Beeld uit de Parasite live performance",
+					en: "Image from the Parasite live performance",
 				},
 			},
 		],
